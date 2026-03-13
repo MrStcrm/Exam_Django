@@ -1,0 +1,25 @@
+<h2>Projets</h2>
+
+<input [(ngModel)]="name" placeholder="Nom">
+<input [(ngModel)]="description" placeholder="Description">
+
+<button (click)="create()">Créer</button>
+
+<hr>
+
+<table>
+
+    <tr>
+        <th>Nom</th>
+        <th>Description</th>
+    </tr>
+
+    <tr *ngFor="let p of projects">
+        <td>
+            <a [routerLink]="['/project',p.id]">
+            {{p.name}}
+            </a>
+        </td>
+        <td>{{p.description}}</td>
+    </tr>
+</table>

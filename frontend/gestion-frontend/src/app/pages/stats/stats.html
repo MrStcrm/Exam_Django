@@ -1,0 +1,24 @@
+<h2>Statistiques enseignants</h2>
+
+<table>
+
+    <tr>
+      <th>Teacher</th>
+      <th>Tâches année</th>
+      <th>Tâches trimestre</th>
+      <th>%</th>
+      <th>Prime</th>
+    </tr>
+
+    <tr *ngFor="let s of stats">
+      <td>{{s.teacher}}</td>
+
+      <td>{{s.tasks_year}}</td>
+
+      <td>{{s.tasks_quarter}}</td>
+
+      <td>{{s.percent}}</td>
+
+      <td>{{s.bonus}}</td>
+    </tr>
+</table>

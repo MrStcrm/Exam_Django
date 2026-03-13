@@ -1,0 +1,14 @@
+<h2>Inscription</h2>
+
+<input [(ngModel)]="username" placeholder="username">
+
+<input [(ngModel)]="email" placeholder="email">
+
+<input [(ngModel)]="password" type="password" placeholder="password">
+
+<select [(ngModel)]="role">
+    <option value="student">Student</option>
+    <option value="teacher">Teacher</option>
+</select>
+
+<button (click)="register()">Créer</button>

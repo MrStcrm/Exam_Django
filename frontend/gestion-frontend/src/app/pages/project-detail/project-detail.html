@@ -1,0 +1,37 @@
+<h2>Détail projet</h2>
+
+<h3>Créer une tâche</h3>
+
+<form (submit)="createTask()">
+
+    <input [(ngModel)]="title" name="title" placeholder="Titre">
+
+    <input [(ngModel)]="description" name="description" placeholder="Description">
+
+    <input type="date" [(ngModel)]="deadline" name="deadline">
+
+    <select [(ngModel)]="assigned_to" name="assigned_to">
+        <option *ngFor="let u of users" [value]="u.id">
+        {{u.username}}
+        </option>
+    </select>
+
+    <button type="submit">Créer tâche</button>
+</form>
+
+<hr>
+
+<h3>Liste des tâches</h3>
+
+<table>
+    <tr>
+        <th>Titre</th>
+        <th>Status</th>
+        <th>Assigné à</th>
+    </tr>
+    <tr *ngFor="let t of tasks">
+        <td>{{t.title}}</td>
+        <td>{{t.status}}</td>
+        <td>{{t.assigned_to}}</td>
+    </tr>
+</table>
