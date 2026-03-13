@@ -1,0 +1,22 @@
+{% extends 'layout.html' %}
+{% block content %}
+
+<h2>Modifier tâche</h2>
+
+<form method="post" action="{% url 'updateTask' %}">
+    {% csrf_token %}
+    <input type="hidden" name="id" value="{{ t.id }}">
+
+    <input type="text" name="title" value="{{ t.title }}">
+    <input type="text" name="description" value="{{ t.description }}">
+
+    <select name="status">
+        <option value="todo">A faire</option>
+        <option value="in_progress">En cours</option>
+        <option value="done">Terminé</option>
+    </select>
+
+    <button type="submit">Modifier</button>
+</form>
+
+{% endblock %}

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mon Site Premium</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+        <nav>
+            <div>
+                <strong>ESMT</strong>
+            </div>
+            <div>
+                <a href="{% url 'dashboard' %}">Dashboard</a>
+                <a href="{% url 'project_index' %}">Projets</a>
+                <a href="{% url 'stats' %}">Statistiques</a>
+                <a href="{% url 'profile' %}">Profil</a>
+            </div>
+        </nav>
+
+        <div style="padding:30px;">
+            {% block content %}
+            {% endblock %}
+        </div>
+</body>
+</html>

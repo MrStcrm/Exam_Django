@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h2>Modifier Tâche (Créateur)</h2>
+
+<form method="post" action="{% url 'updateTaskByCreator' %}">
+    {% csrf_token %}
+    <input type="hidden" name="id" value="{{ t.id }}">
+
+    <label>Titre :</label>
+    <input type="text" name="title" value="{{ t.title }}" required>
+
+    <label>Description :</label>
+    <input type="text" name="description" value="{{ t.description }}" required>
+
+    <label>Deadline :</label>
+    <input type="date" name="deadline" value="{{ t.deadline|date:'Y-m-d' }}" required>
+
+    <label>Assigné à :</label>
+    <select name="assigned_to">
+        {% for u in users %}
+            <option value="{{ u.id }}" {% if u == t.assigned_to %}selected{% endif %}>
+                {{ u.username }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <button type="submit">Modifier</button>
+</form>
+
+{% endblock %}

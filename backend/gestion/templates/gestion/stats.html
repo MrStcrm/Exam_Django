@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h3>Nombre de résultats : {{ results|length }}</h3>
+<h2>Statistiques des enseignants</h2>
+
+<table border="1" width="100%">
+<tr>
+    <th>Enseignant</th>
+    <th>Tâches annuelles</th>
+    <th>Tâches trimestrielles</th>
+    <th>% dans les délais</th>
+    <th>Prime</th>
+</tr>
+
+{% for r in results %}
+<tr>
+    <td>{{ r.teacher.username }}</td>
+    <td>{{ r.tasks_year }}</td>
+    <td>{{ r.tasks_quarter }}</td>
+    <td>{{ r.percent }} %</td>
+
+    <td>
+        {% if r.bonus == 100000 %}
+            100 000
+        {% elif r.bonus == 30000 %}
+            30 000
+        {% else %}
+            0
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}

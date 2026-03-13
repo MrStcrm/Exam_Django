@@ -1,0 +1,44 @@
+{% extends 'layout.html' %}
+{% block content %}
+
+<h2>Mes Projets</h2>
+
+<h3>Ajouter un projet</h3>
+
+<form method="post" action="{% url 'addProject' %}">
+    {% csrf_token %}
+    <input type="text" name="name" placeholder="Nom du projet" required>
+    <input type="text" name="description" placeholder="Description" required>
+    <button type="submit">Ajouter</button>
+</form>
+
+<hr>
+
+<table border="1">
+    <tr>
+        <th>Nom</th>
+        <th>Description</th>
+        <th>Créateur</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for p in projects %}
+    <tr>
+        <td>
+            <a href="{% url 'project_detail' p.id %}">
+                {{ p.name }}
+            </a>
+        </td>
+        <td>{{ p.description }}</td>
+        <td>{{ p.creator.username }}</td>
+        <td>
+            {% if p.creator == user %}
+                <a href="{% url 'modifierProject' p.id %}">Modifier</a>
+                <a href="{% url 'supprimerProject' p.id %}">Supprimer</a>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

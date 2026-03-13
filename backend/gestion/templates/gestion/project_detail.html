@@ -1,0 +1,57 @@
+{% extends 'layout.html' %}
+{% block content %}
+
+<h2>{{ project.name }}</h2>
+<p>{{ project.description }}</p>
+
+<h3>Ajouter une tâche</h3>
+
+{% if project.creator == user %}
+<form method="post" action="{% url 'addTask' project.id %}">
+    {% csrf_token %}
+    <input type="text" name="title" placeholder="Titre" required>
+    <input type="text" name="description" placeholder="Description" required>
+    <input type="date" name="deadline" required>
+
+    <select name="assigned_to">
+        {% for u in users %}
+            <option value="{{ u.id }}">{{ u.username }}</option>
+        {% endfor %}
+    </select>
+
+    <button type="submit">Ajouter</button>
+</form>
+{% endif %}
+
+<hr>
+
+<h3>Liste des tâches</h3>
+
+<table border="1">
+    <tr>
+        <th>Titre</th>
+        <th>Status</th>
+        <th>Assigné à</th>
+        <th>Deadline</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for t in tasks %}
+    <tr>
+        <td>{{ t.title }}</td>
+        <td>{{ t.status }}</td>
+        <td>{{ t.assigned_to.username }}</td>
+        <td>{{ t.deadline }}</td>
+        <td>
+            {% if t.assigned_to == user %}
+                <a href="{% url 'modifierTask' t.id %}">Modifier</a>
+            {% endif %}
+            {% if project.creator == user %}
+                <a href="{% url 'deleteTask' t.id %}">Supprimer</a>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

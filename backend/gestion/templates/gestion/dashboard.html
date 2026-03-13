@@ -1,0 +1,86 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="dashboard-container">
+
+    <div class="dashboard-header card">
+        <h2>Dashboard</h2>
+        <div class="user-info">
+            {% if user.avatar %}
+                <img src="{{ user.avatar.url }}" alt="Avatar" class="avatar-dashboard">
+            {% endif %}
+            <p>Bienvenue <strong>{{ user.username }}</strong> (Rôle : {{ user.role }})</p>
+        </div>
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-secondary">Se déconnecter</button>
+        </form>
+    </div>
+
+    <div class="filters card">
+        <h3>Filtres</h3>
+        <form method="get">
+            <select name="status">
+                <option value="">-- Statut --</option>
+                <option value="todo">À faire</option>
+                <option value="in_progress">En cours</option>
+                <option value="done">Terminé</option>
+            </select>
+
+            <select name="user">
+                <option value="">-- Utilisateur --</option>
+                {% for u in users %}
+                    <option value="{{ u.id }}">{{ u.username }}</option>
+                {% endfor %}
+            </select>
+
+            <button type="submit" class="btn">Filtrer</button>
+        </form>
+    </div>
+
+    <div class="projects">
+        <h3>Projets et tâches</h3>
+        {% for project, tasks in project_tasks.items %}
+            <div class="project card">
+                <h4>{{ project.name }}</h4>
+                <p>{{ project.description }}</p>
+
+                {% if tasks %}
+                    <table>
+                        <tr>
+                            <th>Tâche</th>
+                            <th>Description</th>
+                            <th>Assigné à</th>
+                            <th>Statut</th>
+                            <th>Deadline</th>
+                        </tr>
+                        {% for task in tasks %}
+                        <tr>
+                            <td>{{ task.title }}</td>
+                            <td>{{ task.description }}</td>
+                            <td>{{ task.assigned_to.username }}</td>
+                            <td>
+                                {% if task.assigned_to == user %}
+                                <form method="post" action="{% url 'updateTask' %}">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="id" value="{{ task.id }}">
+                                    <select name="status" onchange="this.form.submit()">
+                                        <option value="todo" {% if task.status == "todo" %}selected{% endif %}>À faire</option>
+                                        <option value="in_progress" {% if task.status == "in_progress" %}selected{% endif %}>En cours</option>
+                                        <option value="done" {% if task.status == "done" %}selected{% endif %}>Terminé</option>
+                                    </select>
+                                </form>
+                                {% else %}
+                                    {{ task.status }}
+                                {% endif %}
+                            </td>
+                            <td>{{ task.deadline }}</td>
+                        </tr>
+                        {% endfor %}
+                    </table>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

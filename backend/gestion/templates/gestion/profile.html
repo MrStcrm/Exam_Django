@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="profile-container">
+    <div class="card profile-card">
+        <h2>Mon Profil</h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="success">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post" enctype="multipart/form-data" class="profile-form">
+            {% csrf_token %}
+            <label>Nom :</label>
+            <input type="text" name="first_name" value="{{ user.first_name }}">
+
+            <label>Email :</label>
+            <input type="email" name="email" value="{{ user.email }}">
+
+            <label>Avatar :</label>
+            <input type="file" name="avatar">
+
+            {% if user.avatar %}
+                <div class="avatar-preview">
+                    <img src="{{ user.avatar.url }}" class="avatar-dashboard">
+                </div>
+            {% endif %}
+
+            <button type="submit" class="btn">Mettre à jour</button>
+        </form>
+
+        <hr>
+        <a href="{% url 'password_change' %}" class="btn btn-secondary">Changer mot de passe</a>
+    </div>
+</div>
+{% endblock %}
